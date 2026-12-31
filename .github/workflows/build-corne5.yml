@@ -1,20 +1,61 @@
-name: "Build Corne 5 nice_oled (vertical)"
+name: "Build Corne 5 OLED (vertical)"
 on: workflow_dispatch
+
+# The display is drawn by the zmk-peripheral-animations module in standalone
+# layout mode. Settings shared by both halves and both keyboards are in
+# config/corne.conf. The layout differs per half and per display, so it is
+# passed per job through `kconfig`: main.yml appends it to
+# config/<first shield>.conf. `kconfig` is one JSON string, so every setting
+# after the first starts with \n. To change the layout, design it in ZMK
+# Display Designer and replace the lines below with its per-half lines.
+#
+# ZMK main is required (Zephyr 4.1, LVGL 9). On main the nice!nano v2 is
+# `nice_nano//zmk`; `nice_nano_v2` no longer exists.
 jobs:
-  build:
+  left:
     uses: ./.github/workflows/main.yml
     secrets: inherit
     with:
-      board: '["nice_nano_v2"]'
-      shield: '["corne_left nice_oled","corne_right nice_oled"]'
-      # modules: '["mctechnology17/zmk-nice-oled/main"]'
-      # The modules input is a MATRIX AXIS: each array element is one build
-      # variant. Multiple modules for the same build go space-separated
-      # inside a single element.
-      modules: '["delneet/zmk-nice-oled/feat/more-animations delneet/zmk-peripheral-animations/main"]'
-      kconfig: '["CONFIG_ZMK_KEYBOARD_NAME=\"Corne 5\""]'
-
-      # Pin ZMK to v0.3.0: the version zmk-nice-oled was tested against, and the
-      # last line before ZMK renamed nice_nano_v2 -> nice_nano (Zephyr 4.1).
-      # This is what fixes the "Board not found" error.
-      branches: '["zmkfirmware/zmk/v0.3.0"]'
+      board: '["nice_nano//zmk"]'
+      shield: '["corne_left"]'
+      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
+      branches: '["zmkfirmware/zmk/main"]'
+      # Display layout of the left half, from ZMK Display Designer.
+      kconfig: >-
+        ["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 5\\\"
+        \nCONFIG_ZMK_PANIM_HIDE_EFFECT=y
+        \nCONFIG_ZMK_PANIM_BATTERY_X=1
+        \nCONFIG_ZMK_PANIM_BATTERY_Y=2
+        \nCONFIG_ZMK_PANIM_LINK_X=10
+        \nCONFIG_ZMK_PANIM_LINK_Y=15
+        \nCONFIG_ZMK_PANIM_LAYER_X=1
+        \nCONFIG_ZMK_PANIM_LAYER_Y=33
+        \nCONFIG_ZMK_PANIM_PUP_X=1
+        \nCONFIG_ZMK_PANIM_PUP_Y=50
+        \nCONFIG_ZMK_PANIM_WPM_X=1
+        \nCONFIG_ZMK_PANIM_WPM_Y=80
+        \nCONFIG_ZMK_PANIM_MODS_X=0
+        \nCONFIG_ZMK_PANIM_MODS_Y=106
+        "]
+  right:
+    uses: ./.github/workflows/main.yml
+    secrets: inherit
+    with:
+      board: '["nice_nano//zmk"]'
+      shield: '["corne_right"]'
+      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
+      branches: '["zmkfirmware/zmk/main"]'
+      # Display layout of the right half, from ZMK Display Designer.
+      kconfig: >-
+        ["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 5\\\"
+        \nCONFIG_ZMK_PANIM_EFFECT_STARFIELD=y
+        \nCONFIG_ZMK_PANIM_WIDTH=32
+        \nCONFIG_ZMK_PANIM_HEIGHT=96
+        \nCONFIG_ZMK_PANIM_LEFT=0
+        \nCONFIG_ZMK_PANIM_TOP=32
+        \nCONFIG_ZMK_PANIM_FRAME_MS=125
+        \nCONFIG_ZMK_PANIM_BATTERY_X=1
+        \nCONFIG_ZMK_PANIM_BATTERY_Y=2
+        \nCONFIG_ZMK_PANIM_LINK_X=10
+        \nCONFIG_ZMK_PANIM_LINK_Y=15
+        "]
