@@ -1,0 +1,11 @@
+/ {
+    chosen {
+        panim,live-uart = &panim_live_uart;
+    };
+};
+
+&zephyr_udc0 {
+    panim_live_uart: panim_live_uart {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};

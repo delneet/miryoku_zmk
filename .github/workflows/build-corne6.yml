@@ -18,7 +18,7 @@ jobs:
     with:
       board: '["nice_nano//zmk"]'
       shield: '["corne_left nice_view_adapter nice_view"]'
-      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
+      modules: '["delneet/zmk-peripheral-animations/feat/live-push"]'
       branches: '["zmkfirmware/zmk/main"]'
       # Display layout of the left half, from ZMK Display Designer.
       kconfig: >-
@@ -42,6 +42,7 @@ jobs:
         \nCONFIG_ZMK_PANIM_GRAPH_Y=106
         \nCONFIG_ZMK_PANIM_MODS_X=35
         \nCONFIG_ZMK_PANIM_MODS_Y=145
+        \nCONFIG_ZMK_PANIM_LIVE=y
         "]
   right:
     uses: ./.github/workflows/main.yml
@@ -49,7 +50,7 @@ jobs:
     with:
       board: '["nice_nano//zmk"]'
       shield: '["corne_right nice_view_adapter nice_view"]'
-      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
+      modules: '["delneet/zmk-peripheral-animations/feat/live-push"]'
       branches: '["zmkfirmware/zmk/main"]'
       # Display layout of the right half, from ZMK Display Designer.
       kconfig: >-
