@@ -1,68 +1,23 @@
 name: "Build Corne 6 nice_view (vertical)"
 on: workflow_dispatch
 
-# The display is drawn by the zmk-peripheral-animations module in standalone
-# layout mode. Settings shared by both halves and both keyboards are in
-# config/corne.conf. The layout differs per half and per display, so it is
-# passed per job through `kconfig`: main.yml appends it to
-# config/<first shield>.conf. `kconfig` is one JSON string, so every setting
-# after the first starts with \n. To change the layout, design it in ZMK
-# Display Designer and replace the lines below with its per-half lines.
+# The displays are drawn by Keebface (https://keebface.com): the module
+# keebface/zmk-keebface plus the word `keebface` at the end of each shield
+# list. That shield turns on the display, the status screen and live mode,
+# so config/corne.conf holds no display settings. Design what each display
+# shows in Keebface Studio (https://studio.keebface.com) and save it to the
+# keyboard over USB; nothing about the layout is set here.
 #
 # ZMK main is required (Zephyr 4.1, LVGL 9). On main the nice!nano v2 is
 # `nice_nano//zmk`; `nice_nano_v2` no longer exists.
 jobs:
-  left:
+  build:
     uses: ./.github/workflows/main.yml
     secrets: inherit
     with:
       board: '["nice_nano//zmk"]'
-      shield: '["corne_left nice_view_adapter nice_view"]'
-      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
+      shield: '["corne_left nice_view_adapter nice_view keebface","corne_right nice_view_adapter nice_view keebface"]'
+      modules: '["keebface/zmk-keebface/main"]'
       branches: '["zmkfirmware/zmk/main"]'
-      # Display layout of the left half, from ZMK Display Designer.
-      kconfig: >-
-        ["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 6\\\"
-        \nCONFIG_NICE_VIEW_WIDGET_STATUS=n
-        \nCONFIG_ZMK_PANIM_EFFECT_HELIX=y
-        \nCONFIG_ZMK_PANIM_WIDTH=56
-        \nCONFIG_ZMK_PANIM_HEIGHT=70
-        \nCONFIG_ZMK_PANIM_LEFT=6
-        \nCONFIG_ZMK_PANIM_TOP=25
-        \nCONFIG_ZMK_PANIM_FRAME_MS=125
-        \nCONFIG_ZMK_PANIM_BATTERY_X=33
-        \nCONFIG_ZMK_PANIM_BATTERY_Y=4
-        \nCONFIG_ZMK_PANIM_LINK_X=5
-        \nCONFIG_ZMK_PANIM_LINK_Y=2
-        \nCONFIG_ZMK_PANIM_LAYER_X=3
-        \nCONFIG_ZMK_PANIM_LAYER_Y=139
-        \nCONFIG_ZMK_PANIM_WPM_X=36
-        \nCONFIG_ZMK_PANIM_WPM_Y=105
-        \nCONFIG_ZMK_PANIM_GRAPH_X=4
-        \nCONFIG_ZMK_PANIM_GRAPH_Y=106
-        \nCONFIG_ZMK_PANIM_MODS_X=35
-        \nCONFIG_ZMK_PANIM_MODS_Y=145
-        "]
-  right:
-    uses: ./.github/workflows/main.yml
-    secrets: inherit
-    with:
-      board: '["nice_nano//zmk"]'
-      shield: '["corne_right nice_view_adapter nice_view"]'
-      modules: '["delneet/zmk-peripheral-animations/feat/display-designer"]'
-      branches: '["zmkfirmware/zmk/main"]'
-      # Display layout of the right half, from ZMK Display Designer.
-      kconfig: >-
-        ["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 6\\\"
-        \nCONFIG_NICE_VIEW_WIDGET_STATUS=n
-        \nCONFIG_ZMK_PANIM_EFFECT_MATRIX=y
-        \nCONFIG_ZMK_PANIM_WIDTH=68
-        \nCONFIG_ZMK_PANIM_HEIGHT=136
-        \nCONFIG_ZMK_PANIM_LEFT=0
-        \nCONFIG_ZMK_PANIM_TOP=24
-        \nCONFIG_ZMK_PANIM_FRAME_MS=125
-        \nCONFIG_ZMK_PANIM_BATTERY_X=33
-        \nCONFIG_ZMK_PANIM_BATTERY_Y=4
-        \nCONFIG_ZMK_PANIM_LINK_X=5
-        \nCONFIG_ZMK_PANIM_LINK_Y=2
-        "]
+      # One JSON string; the quotes around the name are escaped for the shell in main.yml.
+      kconfig: '["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 6\\\""]'
