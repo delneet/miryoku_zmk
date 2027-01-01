@@ -1,19 +1,23 @@
 name: "Build Corne 6 nice_view (vertical)"
 on: workflow_dispatch
+
+# The displays are drawn by Keebface (https://keebface.com): the module
+# keebface/zmk-keebface plus the word `keebface` at the end of each shield
+# list. That shield turns on the display, the status screen and live mode,
+# so config/corne.conf holds no display settings. Design what each display
+# shows in Keebface Studio (https://studio.keebface.com) and save it to the
+# keyboard over USB; nothing about the layout is set here.
+#
+# ZMK main is required (Zephyr 4.1, LVGL 9). On main the nice!nano v2 is
+# `nice_nano//zmk`; `nice_nano_v2` no longer exists.
 jobs:
   build:
     uses: ./.github/workflows/main.yml
     secrets: inherit
     with:
-      board: '["nice_nano_v2"]'
-      shield: '["corne_left nice_view_adapter nice_epaper","corne_right nice_view_adapter nice_epaper"]'
-      # Same modules as the Corne 5 build. The modules input is a MATRIX AXIS:
-      # multiple modules for one build go space-separated in a single element.
-      # nice!view specific settings live in config/nice_epaper.conf.
-      modules: '["delneet/zmk-nice-oled/feat/more-animations delneet/zmk-peripheral-animations/main"]'
-      kconfig: '["CONFIG_ZMK_KEYBOARD_NAME=\"Corne 6\""]'
-
-      # Pin ZMK to v0.3.0: the version zmk-nice-oled was tested against, and the
-      # last line before ZMK renamed nice_nano_v2 -> nice_nano (Zephyr 4.1).
-      # This is what fixes the "Board not found" error.
-      branches: '["zmkfirmware/zmk/v0.3.0"]'
+      board: '["nice_nano//zmk"]'
+      shield: '["corne_left nice_view_adapter nice_view keebface","corne_right nice_view_adapter nice_view keebface"]'
+      modules: '["keebface/zmk-keebface/main"]'
+      branches: '["zmkfirmware/zmk/main"]'
+      # One JSON string; the quotes around the name are escaped for the shell in main.yml.
+      kconfig: '["CONFIG_ZMK_KEYBOARD_NAME=\\\"Corne 6\\\""]'
